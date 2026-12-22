@@ -5,6 +5,8 @@ const taskInput = document.getElementById("task-input");
 const addButton = document.getElementById("add-btn");
 const taskList = document.getElementById("task-list");
 
+let editingIndex = -1;
+
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
@@ -18,10 +20,23 @@ function displayTasks() {
         return;
     }
 
-    tasks.forEach(function(task) {
+    tasks.forEach(function(task, index) {
         const item = document.createElement("div");
         item.className = "task-item";
-        item.textContent = task;
+
+        const taskText = document.createElement("span");
+        taskText.textContent = task;
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+
+        editButton.addEventListener("click", function() {
+            editTask(index);
+        });
+
+        item.appendChild(taskText);
+        item.appendChild(editButton);
+
         taskList.appendChild(item);
     });
 }
@@ -39,15 +54,46 @@ function addTask() {
     displayTasks();
 
     taskInput.value = "";
+}
+
+function editTask(index) {
+    editingIndex = index;
+    taskInput.value = tasks[index];
+    addButton.textContent = "Update Task";
     taskInput.focus();
 }
 
-addButton.addEventListener("click", addTask);
+function updateTask() {
+    const updatedTask = taskInput.value.trim();
+
+    if (updatedTask === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    tasks[editingIndex] = updatedTask;
+
+    saveTasks();
+    displayTasks();
+
+    taskInput.value = "";
+    editingIndex = -1;
+    addButton.textContent = "Add Task";
+}
+
+addButton.addEventListener("click", function() {
+    if (editingIndex === -1) {
+        addTask();
+    } else {
+        updateTask();
+    }
+});
 
 taskInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
-        addTask();
+        addButton.click();
     }
 });
 
 displayTasks();
+
