@@ -1,4 +1,11 @@
 
+<<<<<<< HEAD
+// To-Do List Application
+// Features will be developed in separate Git branches.
+
+// LocalStorage will be used to store tasks.
+let tasks = [];
+=======
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 const taskInput = document.getElementById("task-input");
@@ -51,3 +58,4 @@ taskInput.addEventListener("keydown", function(event) {
 });
 
 displayTasks();
+>>>>>>> feature/add-task

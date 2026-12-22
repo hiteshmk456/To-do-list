@@ -18,7 +18,11 @@ body {
     background: white;
     padding: 30px;
     border-radius: 12px;
+<<<<<<< HEAD
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+=======
     box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+>>>>>>> feature/add-task
 }
 
 header {
@@ -39,6 +43,12 @@ header p {
     margin-bottom: 20px;
 }
 
+<<<<<<< HEAD
+.empty-message {
+    text-align: center;
+    color: #999;
+    padding: 35px 10px;
+=======
 .add-task {
     display: flex;
     gap: 10px;
@@ -78,6 +88,7 @@ button:hover {
     text-align: center;
     color: #999;
     padding: 25px;
+>>>>>>> feature/add-task
     background: #fafafa;
     border-radius: 8px;
 }
